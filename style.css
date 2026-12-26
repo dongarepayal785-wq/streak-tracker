@@ -129,3 +129,86 @@ button:hover {
   text-align: center;
   color: #ea580c;
 }
+
+/* Groups the topic and difficulty badges on the right side of each row */
+.badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Topic label style */
+.topic {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 999px;
+  background-color: #e5e7eb;
+  color: #374151;
+  white-space: nowrap;
+}
+
+/* Small toggle button for light / dark mode */
+#theme-toggle {
+  display: block;
+  width: auto;
+  margin: 0 0 12px auto;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: #222;
+  background-color: #e5e7eb;
+}
+
+#theme-toggle:hover {
+  background-color: #d1d5db;
+}
+
+/* Dark mode colors (turned on when <body> has the "dark" class) */
+body.dark {
+  background-color: #111827;
+  color: #f3f4f6;
+}
+
+body.dark .container {
+  background-color: #1f2937;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+body.dark input,
+body.dark select {
+  background-color: #374151;
+  color: #f3f4f6;
+  border-color: #4b5563;
+}
+
+body.dark input::placeholder {
+  color: #9ca3af;
+}
+
+body.dark #problem-list li {
+  background-color: #374151;
+  border-color: #4b5563;
+}
+
+body.dark #problem-list a {
+  color: #93c5fd;
+}
+
+body.dark .topic {
+  background-color: #4b5563;
+  color: #f3f4f6;
+}
+
+body.dark #streak-counter {
+  color: #fb923c;
+}
+
+body.dark #theme-toggle {
+  background-color: #374151;
+  color: #f3f4f6;
+}
+
+body.dark #theme-toggle:hover {
+  background-color: #4b5563;
+}

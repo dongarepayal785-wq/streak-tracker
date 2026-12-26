@@ -3,8 +3,23 @@ const problemForm = document.getElementById("problem-form");
 const problemNameInput = document.getElementById("problem-name");
 const problemLinkInput = document.getElementById("problem-link");
 const problemDifficultySelect = document.getElementById("problem-difficulty");
+const problemTopicSelect = document.getElementById("problem-topic");
 const problemList = document.getElementById("problem-list");
 const streakCounter = document.getElementById("streak-counter");
+const themeToggle = document.getElementById("theme-toggle");
+
+// Apply saved theme choice when the page opens ("dark" or "light")
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark");
+  themeToggle.textContent = "Light Mode";
+}
+
+// Switch between light and dark mode when the button is clicked
+themeToggle.addEventListener("click", function () {
+  const isDark = document.body.classList.toggle("dark");
+  themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
+  localStorage.setItem("theme", isDark ? "dark" : "light");
+});
 
 // Helper: returns a local date string like "2026-12-27"
 function getLocalDateString(date) {
@@ -74,6 +89,65 @@ function recordProblemForStreak() {
   updateStreakDisplay();
 }
 
+// Helper: draw one problem object as a row inside the <ul> list
+function renderProblem(problem) {
+  const listItem = document.createElement("li");
+
+  // Create a clickable link inside the row: <a href="..." target="_blank">name</a>
+  const linkElement = document.createElement("a");
+  if (
+    problem.link &&
+    (problem.link.startsWith("http://") || problem.link.startsWith("https://"))
+  ) {
+    linkElement.href = problem.link;
+  }
+  linkElement.textContent = problem.name;
+  linkElement.target = "_blank";
+  linkElement.rel = "noopener noreferrer";
+
+  // Create a container for the topic and difficulty badges
+  const badges = document.createElement("span");
+  badges.className = "badges";
+
+  // Create the topic label if one is saved (older entries without topic still show)
+  if (problem.topic) {
+    const topicBadge = document.createElement("span");
+    topicBadge.textContent = problem.topic;
+    topicBadge.className = "topic";
+    badges.appendChild(topicBadge);
+  }
+
+  // Create the difficulty label: <span class="difficulty easy">Easy</span>
+  const difficulty = problem.difficulty || "Easy";
+  const difficultyBadge = document.createElement("span");
+  difficultyBadge.textContent = difficulty;
+  difficultyBadge.className = "difficulty " + difficulty.toLowerCase();
+  badges.appendChild(difficultyBadge);
+
+  // Put the link and badges inside the <li>
+  listItem.appendChild(linkElement);
+  listItem.appendChild(badges);
+
+  // Add the completed <li> to the <ul> on the page
+  problemList.appendChild(listItem);
+}
+
+// Load saved problems from the browser (like a vector<Problem> loaded from a file)
+let problems = [];
+try {
+  const saved = JSON.parse(localStorage.getItem("problems"));
+  if (Array.isArray(saved)) {
+    problems = saved;
+  }
+} catch (error) {
+  problems = [];
+}
+
+// Show all previously saved problems when the page opens
+for (let i = 0; i < problems.length; i++) {
+  renderProblem(problems[i]);
+}
+
 // Run this function whenever the form is submitted (click Add or press Enter)
 problemForm.addEventListener("submit", function (event) {
   // Stop the browser's default behavior of reloading the page on form submit
@@ -83,6 +157,7 @@ problemForm.addEventListener("submit", function (event) {
   const name = problemNameInput.value.trim();
   const link = problemLinkInput.value.trim();
   const difficulty = problemDifficultySelect.value;
+  const topic = problemTopicSelect.value;
 
   // Simple guard: do nothing if either field is empty
   if (name === "" || link === "") {
@@ -95,27 +170,20 @@ problemForm.addEventListener("submit", function (event) {
     return;
   }
 
-  // Create a new list item: <li>
-  const listItem = document.createElement("li");
+  // Bundle this problem's fields into one object (similar to a struct in C++)
+  const newProblem = {
+    name: name,
+    link: link,
+    difficulty: difficulty,
+    topic: topic
+  };
 
-  // Create a clickable link inside the row: <a href="..." target="_blank">name</a>
-  const linkElement = document.createElement("a");
-  linkElement.href = link;
-  linkElement.textContent = name;
-  linkElement.target = "_blank";
-  linkElement.rel = "noopener noreferrer";
+  // Show the new problem on the page
+  renderProblem(newProblem);
 
-  // Create the difficulty label: <span class="difficulty easy">Easy</span>
-  const difficultyBadge = document.createElement("span");
-  difficultyBadge.textContent = difficulty;
-  difficultyBadge.className = "difficulty " + difficulty.toLowerCase();
-
-  // Put the link and difficulty label inside the <li>
-  listItem.appendChild(linkElement);
-  listItem.appendChild(difficultyBadge);
-
-  // Add the completed <li> to the <ul> on the page
-  problemList.appendChild(listItem);
+  // Add it to the array (like push_back in C++) and save the list in localStorage
+  problems.push(newProblem);
+  localStorage.setItem("problems", JSON.stringify(problems));
 
   // Update the daily streak counter
   recordProblemForStreak();
