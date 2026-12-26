@@ -1,0 +1,122 @@
+/* Make width/padding math predictable for every element */
+* {
+  box-sizing: border-box;
+}
+
+/* Overall page background and font */
+body {
+  margin: 0;
+  padding: 40px 16px;
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #222;
+}
+
+/* Centered white card holding the app */
+.container {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 24px;
+  text-align: center;
+}
+
+/* Space between each label + input group */
+.field {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Style the text box, URL box, and dropdown the same way */
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* Add button styling */
+button {
+  width: 100%;
+  padding: 11px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+/* Remove default bullet points from the list */
+#problem-list {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+}
+
+/* Each added problem row: link on the left, difficulty badge on the right */
+#problem-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
+
+#problem-list a {
+  color: #1d4ed8;
+  text-decoration: none;
+  font-weight: bold;
+  word-break: break-word;
+}
+
+#problem-list a:hover {
+  text-decoration: underline;
+}
+
+/* Base badge style for difficulty */
+.difficulty {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 999px;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* Colors for each difficulty level */
+.easy {
+  background-color: #16a34a;
+}
+
+.medium {
+  background-color: #ea580c;
+}
+
+.hard {
+  background-color: #dc2626;
+}

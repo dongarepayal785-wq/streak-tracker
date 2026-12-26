@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coding Streak Tracker</title>
+  <!-- Connect the CSS file that controls colors, fonts, and layout -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Coding Streak Tracker</h1>
+
+    <!-- Form holding the 3 inputs and the Add button -->
+    <form id="problem-form">
+      <div class="field">
+        <label for="problem-name">Problem Name</label>
+        <input
+          type="text"
+          id="problem-name"
+          placeholder="e.g. Two Sum"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="problem-link">Problem Link</label>
+        <input
+          type="url"
+          id="problem-link"
+          placeholder="https://leetcode.com/problems/two-sum/"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="problem-difficulty">Difficulty</label>
+        <select id="problem-difficulty">
+          <option value="Easy">Easy</option>
+          <option value="Medium">Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+      </div>
+
+      <button type="submit">Add</button>
+    </form>
+
+    <!-- Empty list: JavaScript will add new items (<li>) inside here -->
+    <ul id="problem-list"></ul>
+  </main>
+
+  <!-- Connect the JavaScript file at the end so HTML elements load first -->
+  <script src="script.js"></script>
+</body>
+</html>
