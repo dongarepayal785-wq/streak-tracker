@@ -120,3 +120,12 @@ button:hover {
 .hard {
   background-color: #dc2626;
 }
+
+/* Streak counter shown below the heading */
+#streak-counter {
+  margin: -10px 0 20px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  color: #ea580c;
+}
